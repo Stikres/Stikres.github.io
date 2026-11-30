@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.tmp/
+test-results/
+playwright-report/
+BRIEF.md
+.env
+.claude/settings.local.json

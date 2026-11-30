@@ -1,0 +1,15 @@
+{
+  "docencia": [
+    { "curso": "Fertilidad del Suelo", "codigo": "AGR2302", "institucion": "UOH", "nivel": "pregrado", "rol": "Cátedra", "periodo": "2023–2025", "visible": true },
+    { "curso": "Nutrición Mineral", "codigo": "AGR52091", "institucion": "UOH", "nivel": "pregrado", "rol": "Cátedra", "periodo": "2023 y 2025", "visible": true },
+    { "curso": "Horticultura 2", "codigo": "AGR4402", "institucion": "UOH", "nivel": "pregrado", "rol": "Cátedra", "periodo": "2024", "visible": true },
+    { "curso": "Introducción a la Agronomía I", "codigo": "AGR1101", "institucion": "UOH", "nivel": "pregrado", "rol": "Profesor invitado", "periodo": "2025", "visible": true }
+  ],
+  "redes": [
+    { "nombre": "Red Iberoamericana sobre el Uso del Silicio (SiAgro), CYTED", "codigo": "126RT0191", "periodo": "2026–2029", "rol": "Integrante", "enlace": "https://www.cyted.org/noticias.php?idm=252&id_rede=587", "visible": true }
+  ],
+  "reconocimientos": [
+    { "anio": "2023", "titulo": "Book Proposal Review Award", "entidad": "Springer", "visible": true }
+  ],
+  "servicio": []
+}

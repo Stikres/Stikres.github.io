@@ -1,0 +1,16 @@
+{
+  "doi": "10.3390/agronomy14061104",
+  "titulo": "Silicon-Mediated Adjustments in C:N:P Ratios for Improved Beetroot Yield under Ammonium-Induced Stress",
+  "autores": ["Olivera-Viciedo, Dilier", "Salas Aguilar, Daimy", "de Mello Prado, Renato", "Peña Calzada, Kolima", "Calero Hurtado, Alexander", "de Cássia Piccolo, Marisa", "Bomfim Soares, Mariana", "Lizcano Toledo, Rodolfo", "Alves, Guilherme Ribeiro", "Ferreira, Daniele", "Rodrigues, Rosane", "de Moura Zanine, Anderson"],
+  "anio": 2024,
+  "tipo": "articulo",
+  "fuente": "Agronomy",
+  "volumen": "14",
+  "numero": "6",
+  "paginas": "1104",
+  "temas": ["silicio", "estequiometria", "estres-amonio"],
+  "correspondencia": true,
+  "destacada": true,
+  "incluir_en_cv": true,
+  "visible": true
+}

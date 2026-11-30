@@ -1,0 +1,78 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/source-sans-3/wght.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/print.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import { obtenerCargoPrincipal, obtenerPerfil } from '../lib/datos';
+
+interface Props {
+  /** Título de la página; en el inicio se omite. */
+  titulo?: string;
+  descripcion?: string;
+}
+
+const perfil = await obtenerPerfil();
+const cargo = await obtenerCargoPrincipal();
+const { titulo, descripcion = `${perfil.nombre}, ${cargo.titulo}. ${perfil.titular}.` } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} · ${perfil.nombre}` : perfil.nombre;
+// `site` se define al publicar; hasta entonces no hay URL canónica.
+const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#F7F4EE" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content={perfil.nombre} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    {canonica && <link rel="canonical" href={canonica} />}
+    {canonica && <meta property="og:url" content={canonica} />}
+    <script is:inline>
+      // El contenido se oculta para animarlo solo si luego se podrá mostrar.
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('con-movimiento');
+      }
+    </script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <Cabecera nombre={perfil.nombre} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Pie nombre={perfil.nombre} cargo={cargo} />
+    <script is:inline>
+      (() => {
+        const raiz = document.documentElement;
+        if (!raiz.classList.contains('con-movimiento')) return;
+        const observador = new IntersectionObserver(
+          (entradas) => {
+            for (const entrada of entradas) {
+              if (!entrada.isIntersecting) continue;
+              entrada.target.classList.add('en-vista');
+              observador.unobserve(entrada.target);
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        document.querySelectorAll('[data-revelar]').forEach((el) => observador.observe(el));
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

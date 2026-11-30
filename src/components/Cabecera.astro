@@ -1,0 +1,81 @@
+---
+import { conBase } from '../lib/rutas';
+
+interface Props {
+  nombre: string;
+}
+
+const { nombre } = Astro.props;
+const enlaces = [
+  { ruta: '/', texto: 'Inicio' },
+  { ruta: '/cv/', texto: 'CV' },
+  { ruta: '/publicaciones/', texto: 'Publicaciones' },
+];
+const actual = (ruta: string) => (conBase(ruta) === Astro.url.pathname ? 'page' : undefined);
+---
+
+<header class="cabecera no-imprimir">
+  <div class="contenedor cabecera__fila">
+    <a class="cabecera__nombre" href={conBase('/')}>{nombre}</a>
+    <nav aria-label="Principal">
+      <ul class="cabecera__menu">
+        {
+          enlaces.map(({ ruta, texto }) => (
+            <li>
+              <a href={conBase(ruta)} aria-current={actual(ruta)}>
+                {texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .cabecera {
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .cabecera__fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--esp-1) var(--esp-3);
+    padding-block: var(--esp-2);
+  }
+
+  .cabecera__nombre {
+    color: var(--tinta);
+    font-family: var(--serif);
+    font-size: var(--t-1);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .cabecera__menu {
+    display: flex;
+    gap: var(--esp-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .cabecera__menu a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    color: var(--tinta);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+
+  .cabecera__menu a:hover {
+    border-bottom-color: var(--linea);
+  }
+
+  .cabecera__menu a[aria-current='page'] {
+    border-bottom-color: var(--ocre);
+  }
+</style>

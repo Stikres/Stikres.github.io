@@ -1,0 +1,42 @@
+---
+import type { Hito } from '../lib/datos';
+import { fechaLarga } from '../lib/fechas';
+
+interface Props {
+  nombre: string;
+  cargo: Hito;
+}
+
+const { nombre, cargo } = Astro.props;
+---
+
+<footer class="pie oscuro no-imprimir">
+  <div class="contenedor pie__fila">
+    <p class="pie__nombre">{nombre}</p>
+    <p>{cargo.titulo}, {cargo.institucion}</p>
+    <p class="pie__fecha">Actualizado el {fechaLarga(new Date())}</p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    padding-block: var(--esp-4);
+    border-top: 1px solid color-mix(in oklab, var(--papel) 15%, var(--tinta));
+  }
+
+  .pie__fila {
+    display: grid;
+    gap: var(--esp-1);
+    color: var(--sobre-oscuro-suave);
+  }
+
+  .pie__nombre {
+    color: var(--sobre-oscuro);
+    font-family: var(--serif);
+    font-size: var(--t-1);
+  }
+
+  .pie__fecha {
+    font-size: var(--t--1);
+  }
+</style>

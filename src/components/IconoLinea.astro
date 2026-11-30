@@ -1,0 +1,36 @@
+---
+/* Iconos de trazo para las líneas de investigación. */
+import type { ICONOS } from '../lib/catalogos';
+
+interface Props {
+  icono?: (typeof ICONOS)[number];
+}
+
+const { icono } = Astro.props;
+const trazos: Record<(typeof ICONOS)[number], string[]> = {
+  suelo: ['M4 12c4-2 8 2 12 0s8-2 12 0', 'M4 19c4-2 8 2 12 0s8-2 12 0', 'M4 26c4-2 8 2 12 0s8-2 12 0', 'M16 4v8'],
+  nutricion: ['M16 28V14', 'M16 14c0-6 4-9 10-9 0 6-4 9-10 9Z', 'M16 18c0-5-3-7-8-7 0 5 3 7 8 7Z', 'M11 25h.01M21 23h.01M16 30h.01'],
+  silicio: ['M16 4l10 6v12l-10 6-10-6V10Z', 'M16 4v24', 'M6 10l20 12', 'M26 10 6 22'],
+  biofertilizantes: ['M9 11a3 3 0 1 0 0-.01', 'M22 9a4 4 0 1 0 0-.01', 'M14 22a5 5 0 1 0 0-.01', 'M24 23h4M26 21v4'],
+  agroecologia: ['M16 28V12', 'M16 16c-6 0-9-3-9-9 6 0 9 3 9 9Z', 'M16 12c0-5 3-8 9-8 0 5-3 8-9 8Z', 'M6 28h20'],
+  agua: ['M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15Z', 'M12 20a4 4 0 0 0 4 4'],
+  clima: ['M11 12a5 5 0 1 0 0-.01', 'M11 2v3M11 19v3M2 12h3M17.5 5.5l-2 2M4.5 18.5l2-2M4.5 5.5l2 2', 'M17 24c2-2 4 2 6 0s4-2 6 0', 'M17 29c2-2 4 2 6 0s4-2 6 0'],
+};
+const lista = icono ? trazos[icono] : trazos.suelo;
+---
+
+<svg class="icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  {lista.map((d) => <path d={d} />)}
+</svg>
+
+<style>
+  .icono {
+    width: 2.25rem;
+    height: 2.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

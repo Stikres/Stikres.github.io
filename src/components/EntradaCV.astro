@@ -1,0 +1,91 @@
+---
+interface Props {
+  /** Periodo o año; vacío si no se conoce. */
+  fecha?: string;
+  titulo: string;
+  enlace?: string;
+}
+
+const { fecha, titulo, enlace } = Astro.props;
+---
+
+<li class="entrada">
+  <p class="entrada__fecha">{fecha}</p>
+  <div class="entrada__cuerpo">
+    <h3 class="entrada__titulo">{enlace ? <a href={enlace}>{titulo}</a> : titulo}</h3>
+    <slot />
+  </div>
+</li>
+
+<style>
+  .entrada {
+    display: grid;
+    gap: 0.15rem var(--esp-3);
+    break-inside: avoid;
+  }
+
+  .entrada + .entrada {
+    margin-top: var(--esp-3);
+  }
+
+  .entrada__fecha {
+    color: var(--ocre);
+    font-size: var(--t--1);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .entrada__titulo {
+    font-family: var(--sans);
+    font-size: var(--t-0);
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  .entrada__cuerpo :global(p) {
+    color: var(--texto-suave);
+  }
+
+  @media (min-width: 36rem) {
+    .entrada {
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+    }
+
+    .entrada__fecha {
+      padding-top: 0.15rem;
+    }
+  }
+
+  @media print {
+    .entrada {
+      grid-template-columns: 30mm minmax(0, 1fr);
+      gap: 0 4mm;
+    }
+
+    .entrada + .entrada {
+      margin-top: 2.2mm;
+    }
+
+    .entrada__fecha,
+    .entrada__cuerpo :global(p) {
+      color: #000;
+    }
+
+    .entrada__fecha {
+      font-size: 9.5pt;
+      font-weight: 400;
+      padding-top: 0;
+    }
+
+    .entrada__titulo {
+      font-size: 10.5pt;
+    }
+
+    .entrada__titulo a::after {
+      content: ' (' attr(href) ')';
+      font-weight: 400;
+      font-size: 9pt;
+      overflow-wrap: anywhere;
+    }
+  }
+</style>

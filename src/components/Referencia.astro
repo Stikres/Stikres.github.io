@@ -1,0 +1,76 @@
+---
+/* Publicación en formato de referencia, para el CV. El DOI se escribe completo. */
+import { NOMBRES_TIPO } from '../lib/catalogos';
+import type { Publicacion } from '../lib/datos';
+import { esNombrePropio } from '../lib/filtros';
+import { conBase, enlaceDoi } from '../lib/rutas';
+
+interface Props {
+  publicacion: Publicacion;
+  firmas: string[];
+}
+
+const { publicacion: p, firmas } = Astro.props;
+const volumen = [p.volumen, p.numero && `(${p.numero})`].filter(Boolean).join('');
+const doi = enlaceDoi(p.doi);
+---
+
+<li class="referencia">
+  <span class="referencia__autores">
+    {
+      p.autores.map((autor, i) => (
+        <>
+          {i > 0 && '; '}
+          {esNombrePropio(autor, firmas) ? <strong>{autor}</strong> : autor}
+        </>
+      ))
+    }
+  </span>
+  {' '}({p.anio}). <span class="referencia__titulo">{p.titulo}</span>.
+  {' '}<cite>{p.fuente}</cite>{volumen && <>, {volumen}</>}{p.paginas && <>, {p.paginas}</>}.
+  {p.tipo !== 'articulo' && <> {NOMBRES_TIPO[p.tipo]}.</>}
+  {' '}<a class="referencia__doi" href={doi}>{doi}</a>
+  {p.pdf && <> <a class="no-imprimir" href={conBase(p.pdf)}>PDF</a></>}
+</li>
+
+<style>
+  .referencia {
+    break-inside: avoid;
+    color: var(--texto-suave);
+    line-height: 1.5;
+  }
+
+  .referencia + .referencia {
+    margin-top: var(--esp-2);
+  }
+
+  .referencia strong {
+    color: var(--tinta);
+  }
+
+  .referencia__titulo {
+    color: var(--tinta);
+    font-weight: 600;
+  }
+
+  .referencia__doi {
+    overflow-wrap: anywhere;
+  }
+
+  @media print {
+    .referencia {
+      color: #000;
+      font-size: 10pt;
+      line-height: 1.4;
+    }
+
+    .referencia + .referencia {
+      margin-top: 1.8mm;
+    }
+
+    .referencia strong,
+    .referencia__titulo {
+      color: #000;
+    }
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+import { NOMBRES_TIPO } from '../lib/catalogos';
+import type { Publicacion } from '../lib/datos';
+import { esNombrePropio } from '../lib/filtros';
+import { conBase, enlaceDoi } from '../lib/rutas';
+
+interface Props {
+  publicacion: Publicacion;
+  /** Firmas propias, para destacarlas en la lista de autores. */
+  firmas: string[];
+  nivel?: 'h3' | 'h4';
+}
+
+const { publicacion: p, firmas, nivel: Titulo = 'h3' } = Astro.props;
+const volumen = [p.volumen, p.numero && `(${p.numero})`].filter(Boolean).join('');
+---
+
+<article class="tarjeta">
+  <p class="tarjeta__tipo">{NOMBRES_TIPO[p.tipo]}, {p.anio}</p>
+  <Titulo class="tarjeta__titulo">{p.titulo}</Titulo>
+  <p class="tarjeta__autores">
+    {
+      p.autores.map((autor, i) => (
+        <>
+          {i > 0 && '; '}
+          {esNombrePropio(autor, firmas) ? <strong>{autor}</strong> : autor}
+        </>
+      ))
+    }
+  </p>
+  <p class="tarjeta__fuente">
+    <cite>{p.fuente}</cite>
+    {volumen && <>, {volumen}</>}
+    {p.paginas && <>, {p.paginas}</>}
+  </p>
+  <p class="tarjeta__enlaces">
+    <a href={enlaceDoi(p.doi)}>doi.org/{p.doi}</a>
+    {p.pdf && <a href={conBase(p.pdf)}>PDF</a>}
+  </p>
+</article>
+
+<style>
+  .tarjeta {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: var(--esp-3);
+    background: var(--superficie);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    transition:
+      transform 180ms ease-out,
+      box-shadow 180ms ease-out;
+  }
+
+  .tarjeta:hover,
+  .tarjeta:focus-within {
+    transform: translateY(-3px);
+    box-shadow: var(--sombra);
+  }
+
+  .tarjeta__tipo {
+    color: var(--hoja);
+    font-size: var(--t--1);
+    font-weight: 650;
+  }
+
+  .tarjeta__titulo {
+    font-size: var(--t-1);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .tarjeta__autores {
+    color: var(--texto-suave);
+    font-size: var(--t--1);
+    line-height: 1.45;
+  }
+
+  .tarjeta__autores strong {
+    color: var(--tinta);
+    font-weight: 700;
+  }
+
+  .tarjeta__fuente {
+    font-size: var(--t--1);
+  }
+
+  .tarjeta__enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: auto;
+    padding-top: 0.25rem;
+    font-size: var(--t--1);
+    overflow-wrap: anywhere;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tarjeta:hover,
+    .tarjeta:focus-within {
+      transform: none;
+    }
+  }
+</style>

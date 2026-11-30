@@ -1,0 +1,165 @@
+---
+import { NOMBRES_TEMA, NOMBRES_TIPO } from '../lib/catalogos';
+import type { Publicacion } from '../lib/datos';
+import { esNombrePropio, esPrimerAutor, normalizarTexto } from '../lib/filtros';
+import { conBase, enlaceDoi } from '../lib/rutas';
+
+interface Props {
+  publicacion: Publicacion;
+  firmas: string[];
+}
+
+const { publicacion: p, firmas } = Astro.props;
+const volumen = [p.volumen, p.numero && `(${p.numero})`].filter(Boolean).join('');
+const texto = normalizarTexto([p.titulo, ...p.autores, p.fuente].join(' '));
+---
+
+<li
+  class="pub"
+  data-pub
+  data-anio={p.anio}
+  data-tipo={p.tipo}
+  data-temas={p.temas.join(' ')}
+  data-primer={esPrimerAutor(p.autores, firmas) ? '1' : '0'}
+  data-corresp={p.correspondencia ? '1' : '0'}
+  data-texto={texto}
+>
+  <h3 class="pub__titulo">{p.titulo}</h3>
+  <p class="pub__autores">
+    {
+      p.autores.map((autor, i) => (
+        <>
+          {i > 0 && '; '}
+          {esNombrePropio(autor, firmas) ? <strong>{autor}</strong> : autor}
+        </>
+      ))
+    }
+  </p>
+  <p class="pub__fuente">
+    <cite>{p.fuente}</cite>
+    {volumen && <>, {volumen}</>}
+    {p.paginas && <>, {p.paginas}</>}
+    {p.tipo !== 'articulo' && <span class="pub__tipo">{NOMBRES_TIPO[p.tipo]}</span>}
+  </p>
+  <div class="pub__pie">
+    <p class="pub__enlaces">
+      <a href={enlaceDoi(p.doi)}>
+        <span class="pub__etiqueta">DOI</span>
+        {p.doi}
+      </a>
+      {
+        p.pdf && (
+          <a href={conBase(p.pdf)}>
+            <span class="pub__etiqueta">PDF</span>
+            <span class="visualmente-oculto">de «{p.titulo}»</span>
+          </a>
+        )
+      }
+    </p>
+    {
+      p.temas.length > 0 && (
+        <ul class="pub__temas" aria-label="Temas">
+          {p.temas.map((tema) => (
+            <li>
+              <a href={`?tema=${tema}`} data-tema={tema}>
+                {NOMBRES_TEMA[tema]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</li>
+
+<style>
+  .pub {
+    display: grid;
+    gap: 0.4rem;
+    padding-block: var(--esp-3);
+    border-bottom: 1px solid var(--linea);
+  }
+
+  .pub__titulo {
+    max-width: 62ch;
+    font-size: var(--t-1);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .pub__autores {
+    max-width: 80ch;
+    color: var(--texto-suave);
+    font-size: var(--t--1);
+  }
+
+  .pub__autores strong {
+    color: var(--tinta);
+  }
+
+  .pub__fuente {
+    font-size: var(--t--1);
+  }
+
+  .pub__tipo {
+    margin-left: 0.6rem;
+    padding: 0.05rem 0.45rem;
+    border: 1px solid var(--hoja);
+    border-radius: var(--radio);
+    color: var(--hoja);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .pub__pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem var(--esp-3);
+    margin-top: 0.2rem;
+  }
+
+  .pub__enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem var(--esp-2);
+    font-size: var(--t--1);
+    overflow-wrap: anywhere;
+  }
+
+  .pub__enlaces a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    min-height: 1.75rem;
+  }
+
+  .pub__etiqueta {
+    color: var(--tinta);
+    font-weight: 700;
+  }
+
+  .pub__temas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+    padding: 0;
+    list-style: none;
+    font-size: var(--t--1);
+  }
+
+  .pub__temas a {
+    color: var(--hoja);
+    text-decoration: none;
+  }
+
+  .pub__temas a::before {
+    content: '#';
+    opacity: 0.7;
+  }
+
+  .pub__temas a:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,213 @@
+---
+/* Esquema (no un mapa) de los países de la trayectoria, en orden de llegada. */
+import { NOMBRES_PAIS, type Pais } from '../lib/catalogos';
+import { periodoParada, type Parada } from '../lib/ruta';
+import Bandera from './Bandera.astro';
+
+interface Props {
+  paradas: Parada<Pais>[];
+}
+
+const { paradas } = Astro.props;
+let principal = 0;
+const conOrden = paradas.map((p) => ({ ...p, orden: p.principal ? principal++ : principal }));
+---
+
+<ol class="ruta" data-revelar aria-label="Ruta entre países" style={`--n:${paradas.length}`}>
+  {
+    conOrden.map((parada) => (
+      <li class:list={['parada', parada.principal ? 'parada--principal' : 'parada--rama']} style={`--i:${parada.orden}`}>
+        <span class="parada__nodo" aria-hidden="true" />
+        <span class="parada__texto">
+          <span class="parada__pais">
+            <Bandera pais={parada.pais} />
+            {NOMBRES_PAIS[parada.pais]}
+          </span>
+          <span class="parada__anios">{periodoParada(parada)}</span>
+          {!parada.principal && <span class="visualmente-oculto">(estancia o colaboración)</span>}
+        </span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .ruta {
+    --nodo: 1.25rem;
+    --grosor: 3px;
+    position: relative;
+    display: grid;
+    gap: var(--esp-3);
+    padding: 0 0 0 calc(var(--nodo) + var(--esp-2));
+    list-style: none;
+  }
+
+  /* Trazo principal: vertical en pantallas estrechas. */
+  .ruta::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--nodo) / 2);
+    bottom: calc(var(--nodo) / 2);
+    left: calc(var(--nodo) / 2 - var(--grosor) / 2);
+    width: var(--grosor);
+    background: var(--cielo);
+    transform-origin: top;
+    transition: transform 1300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .con-movimiento .ruta:not(.en-vista)::before {
+    transform: scaleY(0);
+  }
+
+  .parada {
+    position: relative;
+    min-height: var(--nodo);
+  }
+
+  .parada__nodo {
+    position: absolute;
+    top: 0;
+    left: calc(-1 * (var(--nodo) + var(--esp-2)));
+    width: var(--nodo);
+    height: var(--nodo);
+    border-radius: 50%;
+    background: var(--cielo);
+    box-shadow: 0 0 0 4px var(--tinta);
+  }
+
+  .parada__texto {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .parada__pais {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--serif);
+    font-size: var(--t-3);
+    line-height: 1.05;
+  }
+
+  .parada__anios {
+    color: var(--sobre-oscuro-suave);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Ramas secundarias: más pequeñas y desplazadas a un lado del trazo. */
+  .parada--rama {
+    margin-left: var(--esp-4);
+  }
+
+  .parada--rama::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--nodo) / 2 - 1px);
+    left: calc(-1 * (var(--esp-4) + var(--esp-2)));
+    width: calc(var(--esp-4) + var(--esp-2) - var(--nodo) * 0.35);
+    border-top: 2px dashed color-mix(in oklab, var(--cielo) 70%, var(--tinta));
+  }
+
+  .parada--rama .parada__nodo {
+    left: calc(-1 * var(--nodo) * 0.8);
+    top: calc(var(--nodo) * 0.2);
+    width: calc(var(--nodo) * 0.6);
+    height: calc(var(--nodo) * 0.6);
+    background: var(--tinta);
+    border: 2px solid var(--cielo);
+    box-shadow: none;
+  }
+
+  .parada--rama .parada__pais {
+    font-size: var(--t-1);
+  }
+
+  .parada--rama .parada__anios {
+    font-size: var(--t--1);
+  }
+
+  .con-movimiento .ruta.en-vista .parada--principal .parada__nodo {
+    animation: pulso 900ms ease-out 1 both;
+    animation-delay: calc(250ms + var(--i) * 420ms);
+  }
+
+  @keyframes pulso {
+    0% {
+      box-shadow: 0 0 0 4px var(--tinta), 0 0 0 4px color-mix(in oklab, var(--cielo) 80%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 4px var(--tinta), 0 0 0 22px transparent;
+    }
+  }
+
+  /* Horizontal: Cuba ●───● Brasil ───● Chile, con las ramas por encima. */
+  @media (min-width: 52rem) {
+    .ruta {
+      --alto-rama: 5.5rem;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: var(--esp-2);
+      padding: var(--alto-rama) 0 0;
+    }
+
+    .ruta::before {
+      top: calc(var(--alto-rama) + var(--nodo) / 2 - var(--grosor) / 2);
+      bottom: auto;
+      left: calc(50% / var(--n));
+      right: calc(50% / var(--n));
+      width: auto;
+      height: var(--grosor);
+      transform-origin: left;
+    }
+
+    .con-movimiento .ruta:not(.en-vista)::before {
+      transform: scaleX(0);
+    }
+
+    .parada {
+      display: grid;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .parada__nodo {
+      position: static;
+    }
+
+    .parada__texto {
+      margin-top: var(--esp-2);
+      justify-items: center;
+    }
+
+    /* La rama ocupa la franja superior; su conector baja hasta el trazo. */
+    .parada--rama {
+      --conector: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.35rem;
+      height: calc(var(--alto-rama) - var(--conector));
+      margin: calc(-1 * var(--alto-rama)) 0 0;
+    }
+
+    .parada--rama .parada__texto {
+      margin: 0;
+    }
+
+    .parada--rama .parada__nodo {
+      position: static;
+      flex: none;
+      order: 2;
+    }
+
+    .parada--rama::before {
+      top: 100%;
+      left: calc(50% - 1px);
+      width: 0;
+      height: calc(var(--conector) + var(--nodo) / 2);
+      border-top: 0;
+      border-left: 2px dashed color-mix(in oklab, var(--cielo) 70%, var(--tinta));
+    }
+  }
+</style>

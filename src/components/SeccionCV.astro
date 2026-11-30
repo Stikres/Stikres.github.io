@@ -1,0 +1,73 @@
+---
+interface Props {
+  titulo: string;
+  id: string;
+  /** Texto breve bajo el título, por ejemplo un total calculado. */
+  nota?: string;
+}
+
+const { titulo, id, nota } = Astro.props;
+---
+
+<section class="seccion-cv" aria-labelledby={id}>
+  <div class="seccion-cv__cabeza">
+    <h2 id={id} class="seccion-cv__titulo">{titulo}</h2>
+    {nota && <p class="seccion-cv__nota">{nota}</p>}
+  </div>
+  <div class="seccion-cv__cuerpo">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .seccion-cv {
+    display: grid;
+    gap: var(--esp-2);
+    padding-block: var(--esp-4);
+    border-top: 1px solid var(--linea);
+  }
+
+  .seccion-cv__titulo {
+    font-size: var(--t-2);
+    font-weight: 560;
+  }
+
+  .seccion-cv__nota {
+    margin-top: 0.25rem;
+    color: var(--texto-suave);
+    font-size: var(--t--1);
+  }
+
+  @media (min-width: 52rem) {
+    .seccion-cv {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: var(--esp-4);
+    }
+
+    .seccion-cv__titulo {
+      font-size: var(--t-1);
+    }
+  }
+
+  @media print {
+    .seccion-cv {
+      display: block;
+      padding-block: 4mm 1mm;
+      border-top: 0.5pt solid #000;
+    }
+
+    .seccion-cv__cabeza {
+      break-after: avoid;
+      margin-bottom: 2mm;
+    }
+
+    .seccion-cv__titulo {
+      font-size: 13pt;
+    }
+
+    .seccion-cv__nota {
+      color: #000;
+      font-size: 9pt;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+{
+  "nombre": "Dilier Olivera Viciedo",
+  "nombres_publicacion": ["Dilier Olivera Viciedo", "Dilier Olivera-Viciedo", "D. Olivera-Viciedo"],
+  "titular": "Suelo, nutrición vegetal y resiliencia de los cultivos",
+  "biografia": "Soy ingeniero agrónomo, profesor universitario e investigador cubano radicado en Chile. Trabajo en el Instituto de Ciencias Agroalimentarias, Animales y Ambientales (ICA3) de la Universidad de O’Higgins. Investigo cómo interactúan suelo, agua, raíces, microorganismos, nutrientes y ambiente para determinar el desempeño de los cultivos. Mi trayectoria académica se ha desarrollado entre Cuba, Brasil y Chile, con una colaboración prolongada con Canadá.",
+  "foto": "",
+  "correo": "",
+  "cv_pdf": "",
+  "orcid": "https://orcid.org/0000-0002-7975-9508",
+  "scopus": "https://www.scopus.com/authid/detail.uri?authorId=57194546656",
+  "google_scholar": "",
+  "idiomas": ["Español", "Portugués", "Inglés"],
+  "lineas": [
+    { "titulo": "Ciencia del suelo y fertilidad", "descripcion": "Diagnóstico y manejo de suelos según su historia de uso.", "icono": "suelo" },
+    { "titulo": "Nutrición mineral y ecofisiología vegetal", "descripcion": "Absorción, uso de nutrientes y respuesta fisiológica de los cultivos.", "icono": "nutricion" },
+    { "titulo": "Silicio y mitigación de estreses", "descripcion": "Silicio y nanopartículas ante estrés por amonio, agua, temperatura y salinidad.", "icono": "silicio" },
+    { "titulo": "Biofertilizantes y agroecología", "descripcion": "Microorganismos, bioinsumos y manejo sostenible.", "icono": "biofertilizantes" },
+    { "titulo": "Agua y cambio climático", "descripcion": "Calentamiento, CO₂ elevado y sequía en cultivos y pasturas.", "icono": "clima" }
+  ]
+}

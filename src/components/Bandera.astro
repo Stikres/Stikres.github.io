@@ -1,0 +1,22 @@
+---
+/* Banderas SVG del paquete flag-icons (los emojis de banderas no se ven en Windows). */
+import br from 'flag-icons/flags/4x3/br.svg?url';
+import ca from 'flag-icons/flags/4x3/ca.svg?url';
+import cl from 'flag-icons/flags/4x3/cl.svg?url';
+import cu from 'flag-icons/flags/4x3/cu.svg?url';
+import ec from 'flag-icons/flags/4x3/ec.svg?url';
+import type { Pais } from '../lib/catalogos';
+
+const BANDERAS: Record<Pais, string> = { BR: br, CA: ca, CL: cl, CU: cu, EC: ec };
+
+interface Props {
+  pais: Pais;
+  /** Vacío si el nombre del país ya está escrito al lado. */
+  alt?: string;
+  class?: string;
+}
+
+const { pais, alt = '', class: clase } = Astro.props;
+---
+
+<img src={BANDERAS[pais]} alt={alt} width="20" height="15" class:list={['bandera', clase]} decoding="async" />

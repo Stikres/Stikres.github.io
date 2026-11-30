@@ -1,0 +1,117 @@
+---
+import type { Perfil } from '../lib/datos';
+import IconoLinea from './IconoLinea.astro';
+
+interface Props {
+  perfil: Perfil;
+}
+
+const { perfil } = Astro.props;
+---
+
+<section class="seccion investigacion" aria-labelledby="titulo-investigacion">
+  <div class="contenedor">
+    <div class="investigacion__intro">
+      <h2 id="titulo-investigacion" class="seccion__titulo">Líneas de investigación</h2>
+      <p class="investigacion__bio">{perfil.biografia}</p>
+    </div>
+    {
+      perfil.lineas.length > 0 && (
+        <ul class="lineas">
+          {perfil.lineas.map((linea, i) => (
+            <li class="linea revelar-entrada" data-revelar style={`--i:${i}`}>
+              <span class="linea__icono">
+                <IconoLinea icono={linea.icono} />
+              </span>
+              <h3 class="linea__titulo">{linea.titulo}</h3>
+              {linea.descripcion && <p class="linea__texto">{linea.descripcion}</p>}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .investigacion__intro {
+    display: grid;
+    gap: var(--esp-3);
+  }
+
+  .investigacion__bio {
+    max-width: 60ch;
+    font-family: var(--serif);
+    font-size: clamp(var(--t-0), 0.95rem + 0.4vw, var(--t-1));
+    font-weight: 380;
+    line-height: 1.65;
+  }
+
+  .lineas {
+    display: grid;
+    gap: var(--esp-4) var(--esp-3);
+    margin-top: var(--esp-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .linea {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding-top: var(--esp-2);
+    border-top: 2px solid var(--ocre);
+  }
+
+  .linea__icono {
+    color: var(--hoja);
+  }
+
+  .linea__titulo {
+    font-size: var(--t-1);
+  }
+
+  .linea__texto {
+    max-width: 44ch;
+    color: var(--texto-suave);
+  }
+
+  @media (min-width: 40rem) {
+    .lineas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Rejilla asimétrica: dos líneas amplias y luego tres estrechas, y así sucesivamente. */
+  @media (min-width: 64rem) {
+    .investigacion__intro {
+      grid-template-columns: 5fr 7fr;
+      align-items: start;
+      gap: var(--esp-5);
+    }
+
+    .lineas {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .linea {
+      grid-column: span 4;
+    }
+
+    .linea:nth-child(5n + 1) {
+      grid-column: 1 / span 7;
+    }
+
+    .linea:nth-child(5n + 2) {
+      grid-column: 9 / span 4;
+    }
+
+    .linea:nth-child(5n + 1) .linea__titulo {
+      font-size: var(--t-3);
+    }
+
+    .linea:nth-child(5n + 1) .linea__texto {
+      font-size: var(--t-1);
+    }
+  }
+</style>

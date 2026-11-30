@@ -1,0 +1,193 @@
+---
+import { NOMBRES_PAIS, NOMBRES_TIPO_TRAYECTORIA, PAISES } from '../lib/catalogos';
+import type { Hito } from '../lib/datos';
+import { formatearPeriodo } from '../lib/fechas';
+import Bandera from './Bandera.astro';
+
+interface Props {
+  hitos: Hito[];
+}
+
+const { hitos } = Astro.props;
+const paises = PAISES.filter((pais) => hitos.some((h) => h.pais === pais)).sort(
+  (a, b) => hitos.findIndex((h) => h.pais === a) - hitos.findIndex((h) => h.pais === b),
+);
+---
+
+<div class="linea-tiempo">
+  {/* Sin JavaScript el filtro queda oculto y se ve la lista completa. */}
+  <div class="filtro" role="group" aria-label="Filtrar por país" data-filtro-pais hidden>
+    <button type="button" class="filtro__boton" data-pais="todos" aria-pressed="true">Todos</button>
+    {
+      paises.map((pais) => (
+        <button type="button" class="filtro__boton" data-pais={pais} aria-pressed="false">
+          <Bandera pais={pais} />
+          {NOMBRES_PAIS[pais]}
+        </button>
+      ))
+    }
+  </div>
+  <p class="filtro__estado" aria-live="polite" data-filtro-estado></p>
+
+  <ol class="hitos">
+    {
+      hitos.map((h, i) => (
+        <li
+          class="hito revelar-entrada"
+          data-pais={h.pais}
+          data-revelar
+          style={`--i:${i % 3}; view-transition-name: hito-${h.id}`}
+        >
+          <span class="hito__anio" aria-hidden="true">
+            {h.inicio.slice(0, 4)}
+          </span>
+          <div class="hito__cuerpo">
+            <h4 class="hito__titulo">{h.titulo}</h4>
+            <p class="hito__lugar">
+              {h.institucion}
+              {h.ciudad && `, ${h.ciudad}`}
+            </p>
+            <p class="hito__meta">
+              <span>{formatearPeriodo(h)}</span>
+              <span>
+                <Bandera pais={h.pais} />
+                {NOMBRES_PAIS[h.pais]}
+              </span>
+              <span>{NOMBRES_TIPO_TRAYECTORIA[h.tipo]}</span>
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script is:inline>
+  (() => {
+    const filtro = document.querySelector('[data-filtro-pais]');
+    const estado = document.querySelector('[data-filtro-estado]');
+    if (!filtro || !estado) return;
+    const botones = [...filtro.querySelectorAll('button')];
+    const hitos = [...document.querySelectorAll('.hito[data-pais]')];
+    const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const aplicar = (pais) => {
+      let visibles = 0;
+      for (const hito of hitos) {
+        hito.hidden = pais !== 'todos' && hito.dataset.pais !== pais;
+        if (!hito.hidden) visibles++;
+      }
+      for (const boton of botones) boton.setAttribute('aria-pressed', String(boton.dataset.pais === pais));
+      estado.textContent = pais === 'todos' ? '' : `Mostrando ${visibles} de ${hitos.length}`;
+    };
+
+    filtro.addEventListener('click', (evento) => {
+      const boton = evento.target.closest('button');
+      if (!boton) return;
+      const cambio = () => aplicar(boton.dataset.pais);
+      if (document.startViewTransition && !reducido) document.startViewTransition(cambio);
+      else cambio();
+    });
+    filtro.hidden = false;
+  })();
+</script>
+
+<style>
+  .filtro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filtro__boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid color-mix(in oklab, var(--cielo) 55%, var(--tinta));
+    border-radius: var(--radio);
+    background: transparent;
+    color: var(--sobre-oscuro);
+    font: inherit;
+    font-weight: 550;
+    cursor: pointer;
+  }
+
+  .filtro__boton:hover {
+    border-color: var(--cielo);
+  }
+
+  .filtro__boton[aria-pressed='true'] {
+    background: var(--papel);
+    border-color: var(--papel);
+    color: var(--tinta);
+  }
+
+  .filtro__estado {
+    min-height: 1.6em;
+    margin-top: var(--esp-1);
+    color: var(--sobre-oscuro-suave);
+    font-size: var(--t--1);
+  }
+
+  .hitos {
+    margin-top: var(--esp-2);
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid color-mix(in oklab, var(--papel) 18%, var(--tinta));
+  }
+
+  .hito {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--esp-2);
+    padding-block: var(--esp-3);
+    border-bottom: 1px solid color-mix(in oklab, var(--papel) 18%, var(--tinta));
+  }
+
+  .hito__anio {
+    color: var(--cielo);
+    font-family: var(--serif);
+    font-size: var(--t-2);
+    font-weight: 400;
+    line-height: 1.1;
+    font-variant-numeric: lining-nums;
+  }
+
+  .hito__titulo {
+    font-size: var(--t-1);
+    font-weight: 500;
+  }
+
+  .hito__lugar {
+    margin-top: 0.2rem;
+    color: var(--sobre-oscuro-suave);
+  }
+
+  .hito__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.5rem;
+    color: var(--sobre-oscuro-suave);
+    font-size: var(--t--1);
+  }
+
+  .hito__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  @media (min-width: 52rem) {
+    .hito {
+      grid-template-columns: 8rem minmax(0, 1fr);
+      gap: var(--esp-4);
+    }
+
+    .hito__anio {
+      font-size: var(--t-4);
+    }
+  }
+</style>

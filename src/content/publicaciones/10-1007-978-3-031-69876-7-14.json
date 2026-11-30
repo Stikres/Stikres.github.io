@@ -1,0 +1,14 @@
+{
+  "doi": "10.1007/978-3-031-69876-7_14",
+  "titulo": "Silicon and Nano-silicon on C:N:P Stoichiometry and Nutrient Use Efficiency",
+  "autores": ["Olivera-Viciedo, Dilier", "Oliveira, Kamilla Silva", "de Faria Melo, Cíntia Cármen", "Silva Amaral, Danilo", "de Mello Prado, Renato"],
+  "anio": 2024,
+  "tipo": "capitulo",
+  "fuente": "Silicon Advances for Sustainable Agriculture and Human Health",
+  "paginas": "287-310",
+  "temas": ["silicio", "estequiometria", "nutricion-mineral"],
+  "correspondencia": false,
+  "destacada": false,
+  "incluir_en_cv": true,
+  "visible": true
+}

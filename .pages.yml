@@ -1,0 +1,169 @@
+# Formularios de Pages CMS (https://pagescms.org/docs/).
+# Al guardar, Pages CMS reescribe cada archivo solo con los campos descritos aquí:
+# todo campo nuevo del contenido debe añadirse también a esta configuración.
+#
+# Contrastado con la documentación el 2026-11-30. Cambios sobre el borrador del encargo:
+#   1. publicaciones: view.primary = titulo, para fijar el campo que usa {primary}.
+#   2. imagenes: lista de extensiones (las que admite el sitio) en lugar de categories.
+#   3. nombres_publicacion, idiomas y lineas: required, como indica la sección 4.1.
+#   4. trayectoria.fin: patrón de formato, que también acepta el campo vacío.
+# Falta validarlo al conectar el repositorio (fase 6).
+
+media:
+  - name: documentos
+    label: Documentos PDF
+    input: public/documentos
+    output: /documentos
+    extensions: [pdf]
+    rename: safe
+  - name: imagenes
+    label: Imágenes
+    input: public/imagenes
+    output: /imagenes
+    extensions: [avif, gif, jpg, jpeg, png, svg, webp]
+    rename: safe
+
+content:
+  - name: perfil
+    label: Perfil
+    type: file
+    path: src/data/perfil.json
+    format: json
+    fields:
+      - { name: nombre, label: Nombre, type: string, required: true }
+      - { name: nombres_publicacion, label: Firmas en publicaciones, type: string, list: true, required: true }
+      - { name: titular, label: Titular, type: string, required: true }
+      - { name: biografia, label: Biografía, type: text, required: true }
+      - { name: foto, label: Foto, type: image, options: { media: imagenes } }
+      - { name: correo, label: Correo público, type: string }
+      - { name: cv_pdf, label: CV en PDF, type: file, options: { media: documentos } }
+      - { name: orcid, label: ORCID (URL), type: string }
+      - { name: scopus, label: Scopus (URL), type: string }
+      - { name: google_scholar, label: Google Scholar (URL), type: string }
+      - { name: idiomas, label: Idiomas, type: string, list: true, required: true }
+      - name: lineas
+        label: Líneas de investigación
+        type: object
+        list: true
+        required: true
+        fields:
+          - { name: titulo, type: string, required: true }
+          - { name: descripcion, type: text }
+          - name: icono
+            type: select
+            options:
+              values: [suelo, nutricion, silicio, biofertilizantes, agroecologia, agua, clima]
+
+  - name: trayectoria
+    label: Cargos, formación y estancias
+    type: file
+    path: src/data/trayectoria.json
+    format: json
+    list: true
+    fields:
+      - { name: id, label: Identificador, type: string, required: true, pattern: '^[a-z0-9-]+$' }
+      - name: tipo
+        type: select
+        required: true
+        options:
+          values: [cargo, formacion, estancia, colaboracion]
+      - { name: titulo, label: Título o cargo, type: string, required: true }
+      - { name: institucion, label: Institución, type: string, required: true }
+      - { name: sigla, type: string }
+      - { name: ciudad, type: string }
+      - name: pais
+        label: País
+        type: select
+        required: true
+        options:
+          values:
+            - { value: CU, label: Cuba }
+            - { value: CA, label: Canadá }
+            - { value: BR, label: Brasil }
+            - { value: EC, label: Ecuador }
+            - { value: CL, label: Chile }
+      - { name: inicio, label: 'Inicio (AAAA o AAAA-MM)', type: string, required: true, pattern: '^\d{4}(-(0[1-9]|1[0-2]))?$' }
+      - { name: fin, label: 'Fin (AAAA o AAAA-MM)', type: string, pattern: '^(\d{4}(-(0[1-9]|1[0-2]))?)?$' }
+      - { name: actual, type: boolean }
+      - { name: principal, label: Cargo principal, type: boolean }
+      - { name: descripcion, label: Descripción, type: text }
+      - { name: enlace, type: string }
+      - { name: en_linea_de_tiempo, label: En la línea de tiempo, type: boolean }
+      - { name: visible, type: boolean }
+
+  - name: publicaciones
+    label: Publicaciones
+    type: collection
+    path: src/content/publicaciones
+    format: json
+    filename: '{primary}.json'
+    view:
+      primary: titulo
+    fields:
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: doi, label: 'DOI (sin https://)', type: string, required: true, pattern: '^10\.\d{4,9}/\S+$' }
+      - { name: autores, label: Autores, type: string, list: true, required: true }
+      - { name: anio, label: Año, type: number, required: true }
+      - name: tipo
+        type: select
+        required: true
+        options:
+          values: [articulo, capitulo, editorial, preprint]
+      - { name: fuente, label: Revista o libro, type: string, required: true }
+      - { name: volumen, type: string }
+      - { name: numero, label: Número, type: string }
+      - { name: paginas, label: Páginas o artículo, type: string }
+      - name: temas
+        type: select
+        options:
+          multiple: true
+          values: [silicio, cambio-climatico, estequiometria, nutricion-mineral, estres-amonio, forrajeras, biofertilizantes, suelos, salinidad]
+      - { name: correspondencia, label: Autor de correspondencia, type: boolean }
+      - { name: pdf, label: PDF, type: file, options: { media: documentos } }
+      - { name: destacada, type: boolean }
+      - { name: incluir_en_cv, label: Incluir en CV, type: boolean }
+      - { name: visible, type: boolean }
+
+  - name: cv
+    label: Docencia, redes y reconocimientos
+    type: file
+    path: src/data/cv.json
+    format: json
+    fields:
+      - name: docencia
+        type: object
+        list: true
+        fields:
+          - { name: curso, type: string, required: true }
+          - { name: codigo, type: string }
+          - { name: institucion, type: string }
+          - { name: nivel, type: select, options: { values: [pregrado, posgrado] } }
+          - { name: rol, type: string }
+          - { name: periodo, type: string }
+          - { name: visible, type: boolean }
+      - name: redes
+        type: object
+        list: true
+        fields:
+          - { name: nombre, type: string, required: true }
+          - { name: codigo, type: string }
+          - { name: periodo, type: string }
+          - { name: rol, type: string }
+          - { name: enlace, type: string }
+          - { name: visible, type: boolean }
+      - name: reconocimientos
+        type: object
+        list: true
+        fields:
+          - { name: anio, type: string }
+          - { name: titulo, type: string, required: true }
+          - { name: entidad, type: string }
+          - { name: visible, type: boolean }
+      - name: servicio
+        type: object
+        list: true
+        fields:
+          - { name: periodo, type: string }
+          - { name: funcion, type: string, required: true }
+          - { name: entidad, type: string }
+          - { name: visible, type: boolean }

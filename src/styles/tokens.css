@@ -1,0 +1,49 @@
+/* Tokens de diseño: "Del suelo al territorio" (BRIEF.md, sección 5). */
+:root {
+  /* Paleta base */
+  --tinta: #0b2545;
+  --azul: #1d5c8f;
+  --cielo: #8db4d6;
+  --papel: #f7f4ee;
+  --ocre: #9a5316;
+  --hoja: #2f6b4f;
+
+  /* Derivados */
+  --texto: var(--tinta);
+  --texto-suave: color-mix(in oklab, var(--tinta) 80%, var(--papel));
+  --linea: color-mix(in oklab, var(--tinta) 16%, var(--papel));
+  --superficie: color-mix(in oklab, white 55%, var(--papel));
+  --sobre-oscuro: var(--papel);
+  --sobre-oscuro-suave: color-mix(in oklab, var(--papel) 80%, var(--tinta));
+
+  /* Horizontes del suelo, de la superficie hacia abajo */
+  --suelo-o: color-mix(in oklab, var(--ocre) 42%, var(--tinta));
+  --suelo-a: color-mix(in oklab, var(--ocre) 82%, var(--tinta));
+  --suelo-b: color-mix(in oklab, var(--ocre) 72%, var(--papel));
+  --suelo-c: color-mix(in oklab, var(--ocre) 38%, var(--papel));
+  --raiz: color-mix(in oklab, var(--papel) 86%, var(--ocre));
+
+  /* Tipografía */
+  --serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --sans: 'Source Sans 3 Variable', 'Segoe UI', system-ui, sans-serif;
+  --t--1: 0.889rem;
+  --t-0: 1rem;
+  --t-1: 1.25rem;
+  --t-2: 1.563rem;
+  --t-3: 1.953rem;
+  --t-4: 2.441rem;
+  --t-5: 3.052rem;
+
+  /* Espacio y medidas */
+  --medida: 66ch;
+  --ancho: 76rem;
+  --margen: clamp(1.25rem, 4vw, 3rem);
+  --esp-1: 0.5rem;
+  --esp-2: 1rem;
+  --esp-3: 1.5rem;
+  --esp-4: 2.5rem;
+  --esp-5: 4rem;
+  --esp-6: clamp(4rem, 9vw, 7rem);
+  --radio: 3px;
+  --sombra: 0 0.6rem 1.4rem -0.6rem color-mix(in oklab, var(--tinta) 45%, transparent);
+}

@@ -1,0 +1,182 @@
+---
+import Hero from '../components/Hero.astro';
+import LineaTiempo from '../components/LineaTiempo.astro';
+import Lineas from '../components/Lineas.astro';
+import RutaPaises from '../components/RutaPaises.astro';
+import TarjetaPublicacion from '../components/TarjetaPublicacion.astro';
+import Base from '../layouts/Base.astro';
+import { obtenerCargoPrincipal, obtenerCV, obtenerPerfil, obtenerPublicaciones, obtenerTrayectoria } from '../lib/datos';
+import { calcularRuta, identificadores } from '../lib/ruta';
+import { conBase } from '../lib/rutas';
+
+const perfil = await obtenerPerfil();
+const cargo = await obtenerCargoPrincipal();
+const trayectoria = await obtenerTrayectoria();
+const { redes } = await obtenerCV();
+const publicaciones = await obtenerPublicaciones();
+
+const ruta = calcularRuta(trayectoria);
+const lineaDeTiempo = trayectoria.filter((h) => h.en_linea_de_tiempo);
+const destacadas = publicaciones.filter((p) => p.destacada);
+const perfiles = identificadores(perfil);
+---
+
+<Base>
+  <Hero perfil={perfil} cargo={cargo} paises={ruta.filter((p) => p.principal).map((p) => p.pais)} />
+
+  <Lineas perfil={perfil} />
+
+  <section class="seccion oscuro trayectoria" aria-labelledby="titulo-trayectoria">
+    <div class="contenedor">
+      <h2 id="titulo-trayectoria" class="seccion__titulo">Trayectoria</h2>
+      {ruta.length > 0 && <div class="trayectoria__ruta"><RutaPaises paradas={ruta} /></div>}
+      {
+        lineaDeTiempo.length > 0 && (
+          <div class="trayectoria__tiempo">
+            <h3 class="trayectoria__subtitulo">Línea de tiempo</h3>
+            <LineaTiempo hitos={lineaDeTiempo} />
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    destacadas.length > 0 && (
+      <section class="seccion destacadas" aria-labelledby="titulo-destacadas">
+        <div class="contenedor">
+          <div class="destacadas__cabeza">
+            <h2 id="titulo-destacadas" class="seccion__titulo">
+              Publicaciones destacadas
+            </h2>
+            <a href={conBase('/publicaciones/')}>Ver las {publicaciones.length} publicaciones</a>
+          </div>
+          <div class="destacadas__rejilla">
+            {destacadas.map((p) => (
+              <TarjetaPublicacion publicacion={p} firmas={perfil.nombres_publicacion} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    (redes.length > 0 || perfiles.length > 0) && (
+      <section class="seccion vinculos" aria-label="Redes e identificadores">
+        <div class="contenedor vinculos__rejilla">
+          {redes.length > 0 && (
+            <div>
+              <h2 class="vinculos__titulo">Redes</h2>
+              <ul class="vinculos__lista">
+                {redes.map((r) => (
+                  <li>
+                    {r.enlace ? <a href={r.enlace}>{r.nombre}</a> : r.nombre}
+                    <span class="vinculos__detalle">
+                      {[r.rol, r.codigo, r.periodo].filter(Boolean).join(', ')}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {perfiles.length > 0 && (
+            <div>
+              <h2 class="vinculos__titulo">Identificadores</h2>
+              <dl class="vinculos__lista">
+                {perfiles.map((id) => (
+                  <div>
+                    <dt>{id.nombre}</dt>
+                    <dd>
+                      <a href={id.url}>{id.valor}</a>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .trayectoria__ruta {
+    margin-top: var(--esp-5);
+  }
+
+  .trayectoria__tiempo {
+    margin-top: var(--esp-6);
+  }
+
+  .trayectoria__subtitulo {
+    margin-bottom: var(--esp-3);
+    font-size: var(--t-2);
+  }
+
+  .destacadas__cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--esp-2);
+  }
+
+  .destacadas__rejilla {
+    display: grid;
+    gap: var(--esp-3);
+    margin-top: var(--esp-4);
+  }
+
+  @media (min-width: 48rem) {
+    .destacadas__rejilla {
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    }
+  }
+
+  .vinculos {
+    padding-top: 0;
+  }
+
+  .vinculos__rejilla {
+    display: grid;
+    gap: var(--esp-5);
+    padding-top: var(--esp-5);
+    border-top: 1px solid var(--linea);
+  }
+
+  @media (min-width: 48rem) {
+    .vinculos__rejilla {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+
+  .vinculos__titulo {
+    font-size: var(--t-2);
+  }
+
+  .vinculos__lista {
+    display: grid;
+    gap: var(--esp-2);
+    margin-top: var(--esp-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .vinculos__lista li,
+  .vinculos__lista div {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .vinculos__detalle,
+  .vinculos__lista dt {
+    color: var(--texto-suave);
+    font-size: var(--t--1);
+  }
+
+  .vinculos__lista dd {
+    margin: 0;
+  }
+</style>

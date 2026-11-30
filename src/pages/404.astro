@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { conBase } from '../lib/rutas';
+---
+
+<Base titulo="Página no encontrada">
+  <h1>Página no encontrada</h1>
+  <p><a href={conBase('/')}>Volver al inicio</a></p>
+</Base>

@@ -1,0 +1,81 @@
+/* Impresión: A4, texto negro sobre blanco, sin elementos de pantalla. */
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+
+  .no-imprimir,
+  .saltar,
+  .cabecera,
+  .pie,
+  [data-filtro-pais],
+  [data-filtro-estado] {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Todo el texto en negro, también el que en pantalla lleva color. */
+  main *,
+  main *::marker {
+    color: #000 !important;
+  }
+
+  a,
+  a:visited {
+    text-decoration: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #000;
+    break-after: avoid;
+  }
+
+  li,
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Nada puede quedar invisible en papel. */
+  [data-revelar],
+  .con-movimiento [data-revelar] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-pais][hidden] {
+    display: revert !important;
+  }
+
+  .raiz-trazo {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .oscuro {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
