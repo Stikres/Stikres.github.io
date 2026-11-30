@@ -7,3 +7,7 @@ playwright-report/
 BRIEF.md
 .env
 .claude/settings.local.json
+
+# Herramientas locales de Claude Code (no se publican)
+CLAUDE.md
+.claude/
