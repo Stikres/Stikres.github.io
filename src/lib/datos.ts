@@ -40,9 +40,10 @@ export async function obtenerPublicaciones(): Promise<Publicacion[]> {
 export async function obtenerCV(): Promise<CV> {
   const entrada = await getEntry('cv', 'cv');
   if (!entrada) throw new Error('No se pudo leer data/cv.json');
-  const { docencia, redes, reconocimientos, servicio } = entrada.data;
+  const { docencia, proyectos, redes, reconocimientos, servicio } = entrada.data;
   return {
     docencia: soloVisibles(docencia),
+    proyectos: soloVisibles(proyectos),
     redes: soloVisibles(redes),
     reconocimientos: soloVisibles(reconocimientos),
     servicio: soloVisibles(servicio),

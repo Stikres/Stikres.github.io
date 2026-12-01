@@ -5,6 +5,14 @@
     { "curso": "Horticultura 2", "codigo": "AGR4402", "institucion": "UOH", "nivel": "pregrado", "rol": "Cátedra", "periodo": "2024", "visible": true },
     { "curso": "Introducción a la Agronomía I", "codigo": "AGR1101", "institucion": "UOH", "nivel": "pregrado", "rol": "Profesor invitado", "periodo": "2025", "visible": true }
   ],
+  "proyectos": [
+    { "titulo": "Retos y soluciones sostenibles para fortalecer la cadena productiva del maíz en la región centro-sur de Chile", "rol": "Investigador responsable", "financiador": "ANID, concurso FOVI 2024", "codigo": "FOVI240178", "institucion": "Universidad de O’Higgins", "periodo": "ene 2025–ene 2026", "enlace": "https://repositorio.anid.cl/entities/proyecto/1a4a3900-08d2-466f-a478-8d13fab04839", "visible": true },
+    { "titulo": "Redução de assimetrias: avanços na formação, inovação, internacionalização e produção científica do Programa de Pós-graduação em Ciência Animal (PPGCA)", "rol": "Participante externo", "financiador": "CAPES/PRAPG, Edital 14/2023", "codigo": "Sucupira 765762", "institucion": "Universidade Federal do Maranhão (UFMA)", "periodo": "desde sep 2024", "descripcion": "Proyecto institucional de fortalecimiento e internacionalización del Programa de Posgrado en Ciencia Animal. Responsable: Anderson de Moura Zanine.", "enlace": "https://sucupira-legado.capes.gov.br/sucupira/public/consultas/coleta/projetoPesquisa/viewProjetoPesquisa.xhtml?idProjeto=765762", "visible": true },
+    { "titulo": "Impacto da fertirrigação com silício e da inoculação com Azospirillum brasilense sobre os parâmetros ecofisiológicos, nutricionais, produtivos e da qualidade da silagem de milho safrinha para alimentação animal no estado do Maranhão", "rol": "Investigador visitante internacional y becario FAPEMA", "financiador": "FAPEMA", "codigo": "BPVE-00066/22", "institucion": "Universidade Federal do Maranhão (UFMA)", "periodo": "2022–2024", "descripcion": "Proyecto coordinado por Anderson de Moura Zanine.", "enlace": "https://sucupira-legado.capes.gov.br/sucupira/public/consultas/coleta/projetoPesquisa/viewProjetoPesquisa.xhtml?idProjeto=712202", "visible": true },
+    { "titulo": "Mudanças no uso da terra e do emprego de biofertilizantes para a nutrição das culturas de cana de açúcar", "rol": "Becario de doctorado sándwich (SWP)", "financiador": "CNPq/TWAS", "codigo": "304201/2014-6", "institucion": "UNESP/FCAV, Jaboticabal", "periodo": "ago 2015–ene 2016", "visible": true },
+    { "titulo": "Manejo e tratos culturais para a soja e das culturas do milho, sorgo e girassol cultivadas em sucessão no agroecossistema Cerrado", "rol": "Participante externo", "financiador": "FAPEG y FAPESP", "codigo": "Sucupira 378493", "institucion": "Instituto Federal Goiano (IF Goiano)", "periodo": "2013–2020", "descripcion": "Período del proyecto y de su financiamiento registrado. Responsable: Alessandro Guerra da Silva.", "enlace": "https://sucupira.capes.gov.br/observatorio/detalhamento/projetos-de-pesquisa/378493", "visible": true },
+    { "titulo": "Students for Development", "rol": "Becario de movilidad e integrante del proyecto de cooperación Canadá–Cuba", "financiador": "Canadian International Development Agency (CIDA)", "institucion": "Kwantlen Polytechnic University y Universidad de Sancti Spíritus", "periodo": "2013", "descripcion": "Estancia en Canadá de abril a agosto de 2013. Coordinadora: Deborah Henderson.", "visible": true }
+  ],
   "redes": [
     { "nombre": "Red Iberoamericana sobre el Uso del Silicio (SiAgro), CYTED", "codigo": "126RT0191", "periodo": "2026–2029", "rol": "Integrante", "enlace": "https://www.cyted.org/noticias.php?idm=252&id_rede=587", "visible": true }
   ],
@@ -12,4 +20,4 @@
     { "anio": "2023", "titulo": "Book Proposal Review Award", "entidad": "Springer", "visible": true }
   ],
   "servicio": []
-}
+ }

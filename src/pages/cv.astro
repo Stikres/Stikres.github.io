@@ -97,8 +97,24 @@ const total = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno 
     }
 
     {
+      cv.proyectos.length > 0 && (
+        <SeccionCV id="proyectos" titulo="Proyectos de investigación">
+          <ul class="cv__entradas">
+            {cv.proyectos.map((p) => (
+              <EntradaCV fecha={p.periodo} titulo={p.titulo} enlace={p.enlace}>
+                <p>{unir(p.rol, p.institucion)}</p>
+                {(p.financiador || p.codigo) && <p>Financiamiento: {unir(p.financiador, p.codigo)}</p>}
+                {p.descripcion && <p>{p.descripcion}</p>}
+              </EntradaCV>
+            ))}
+          </ul>
+        </SeccionCV>
+      )
+    }
+
+    {
       cv.redes.length > 0 && (
-        <SeccionCV id="redes" titulo="Redes y proyectos">
+        <SeccionCV id="redes" titulo="Redes">
           <ul class="cv__entradas">
             {cv.redes.map((r) => (
               <EntradaCV fecha={r.periodo} titulo={r.nombre} enlace={r.enlace}>

@@ -125,7 +125,7 @@ content:
       - { name: visible, type: boolean }
 
   - name: cv
-    label: Docencia, redes y reconocimientos
+    label: Docencia, proyectos, redes y reconocimientos
     type: file
     path: src/data/cv.json
     format: json
@@ -140,6 +140,20 @@ content:
           - { name: nivel, type: select, options: { values: [pregrado, posgrado] } }
           - { name: rol, type: string }
           - { name: periodo, type: string }
+          - { name: visible, type: boolean }
+      - name: proyectos
+        label: Proyectos de investigación
+        type: object
+        list: true
+        fields:
+          - { name: titulo, type: string, required: true }
+          - { name: rol, type: string }
+          - { name: financiador, type: string }
+          - { name: codigo, label: Código, type: string }
+          - { name: institucion, label: Institución, type: string }
+          - { name: periodo, type: string }
+          - { name: descripcion, label: Descripción, type: text }
+          - { name: enlace, type: string }
           - { name: visible, type: boolean }
       - name: redes
         type: object

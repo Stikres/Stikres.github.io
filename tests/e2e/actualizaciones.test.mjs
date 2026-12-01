@@ -207,6 +207,7 @@ describe('Sección 10.1', () => {
       trayectoria: 'MARCA-N5-TRAYECTORIA',
       publicacion: 'MARCA-N5-PUBLICACION',
       docencia: 'MARCA-N5-DOCENCIA',
+      proyecto: 'MARCA-N5-PROYECTO',
       red: 'MARCA-N5-RED',
       premio: 'MARCA-N5-RECONOCIMIENTO',
       servicio: 'MARCA-N5-SERVICIO',
@@ -219,6 +220,7 @@ describe('Sección 10.1', () => {
         nuevo('content/publicaciones/n5.json', { ...ARTICULO_PRUEBA, doi: '10.9999/n5', titulo: marcas.publicacion, destacada: true, visible: false });
         json('data/cv.json', (d) => {
           d.docencia.push({ curso: marcas.docencia, visible: false });
+          d.proyectos.push({ titulo: marcas.proyecto, visible: false });
           d.redes.push({ nombre: marcas.red, visible: false });
           d.reconocimientos.push({ titulo: marcas.premio, visible: false });
           d.servicio.push({ funcion: marcas.servicio, visible: false });

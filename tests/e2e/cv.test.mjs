@@ -60,6 +60,12 @@ describe('CV', () => {
     for (const p of enCV) {
       assert.equal(await pagina.getByText(`https://doi.org/${p.doi}`, { exact: true }).count(), 1, p.doi);
     }
+    const proyectos = cv.proyectos.filter((p) => p.visible);
+    if (proyectos.length > 0) assert.ok(secciones.includes('Proyectos de investigación'));
+    assert.deepEqual(
+      await pagina.locator('section[aria-labelledby="proyectos"] .entrada__titulo').allInnerTexts(),
+      proyectos.map((p) => p.titulo),
+    );
     assert.deepEqual(errores, []);
     await cerrar();
   });

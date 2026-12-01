@@ -117,6 +117,19 @@ const cv = defineCollection({
         visible: siNo,
       }),
     ),
+    proyectos: lista(
+      z.object({
+        titulo: texto,
+        rol: opcional(texto),
+        financiador: opcional(texto),
+        codigo: opcional(texto),
+        institucion: opcional(texto),
+        periodo: opcional(texto),
+        descripcion: opcional(texto),
+        enlace: opcional(enlace),
+        visible: siNo,
+      }),
+    ),
     redes: lista(
       z.object({
         nombre: texto,
