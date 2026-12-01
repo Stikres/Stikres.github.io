@@ -262,7 +262,7 @@ describe('Sección 10.1', () => {
       for (const javaScriptEnabled of [true, false]) {
         const contexto = await navegador.newContext({ javaScriptEnabled, reducedMotion: 'reduce', viewport: { width: 360, height: 800 } });
         const p = await contexto.newPage();
-        for (const ruta of ['', 'cv/', 'publicaciones/']) {
+        for (const ruta of ['', 'cv/', 'cv-completo/', 'publicaciones/']) {
           await p.goto(url + ruta, { waitUntil: 'networkidle' });
           const estado = await p.evaluate(() => ({
             animaciones: document.getAnimations().filter((a) => a.playState === 'running').length,

@@ -1,0 +1,27 @@
+{
+  "doi": "10.1016/J.SJBS.2020.08.017",
+  "titulo": "Silicon application induces changes C:N:P stoichiometry and enhances stoichiometric homeostasis of sorghum and sunflower plants under salt stress",
+  "autores": [
+    "Calero Hurtado, Alexander",
+    "Chiconato, Denise Aparecida",
+    "Prado, Renato de Mello",
+    "Sousa Junior, Gilmar da Silveira",
+    "Olivera Viciedo, Dilier",
+    "Piccolo, Marisa de Cássia"
+  ],
+  "anio": 2020,
+  "tipo": "articulo",
+  "fuente": "Saudi Journal of Biological Sciences",
+  "volumen": "27",
+  "numero": "12",
+  "paginas": "3711-3719",
+  "temas": [
+    "silicio",
+    "estequiometria",
+    "salinidad"
+  ],
+  "correspondencia": false,
+  "destacada": false,
+  "incluir_en_cv": false,
+  "visible": true
+}

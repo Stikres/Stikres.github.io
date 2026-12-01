@@ -77,6 +77,25 @@ describe('CV', () => {
     await cerrar();
   });
 
+  test('el CV completo reúne todas las publicaciones visibles y se imprime en A4', async () => {
+    const visibles = publicaciones.filter((p) => p.visible);
+    const { pagina, errores, cerrar } = await abrir();
+    const enlace = pagina.locator('.cv__acciones a[href$="/cv-completo/"]');
+    assert.equal(await enlace.count(), visibles.length > enCV.length ? 1 : 0);
+    await pagina.goto(`${sitio.url}cv-completo/`, { waitUntil: 'networkidle' });
+    assert.equal(await pagina.locator('h1').innerText(), perfil.nombre);
+    assert.equal(await pagina.locator('.referencia').count(), visibles.length);
+    assert.equal(await pagina.locator('.cv__acciones a[href$="/cv/"]').count(), 1);
+    const html = await pagina.content();
+    for (const p of publicaciones.filter((x) => !x.visible)) assert.ok(!html.includes(p.titulo), p.titulo);
+    const pdf = (await pagina.pdf({ preferCSSPageSize: true })).toString('latin1');
+    const tamanos = [...pdf.matchAll(/\/MediaBox\s*\[\s*0 0 ([\d.]+) ([\d.]+)\s*\]/g)];
+    assert.ok(tamanos.length >= 1);
+    for (const [, a, b] of tamanos) assert.deepEqual([Math.round(a), Math.round(b)], [595, 842]);
+    assert.deepEqual(errores, []);
+    await cerrar();
+  });
+
   test('el botón de imprimir solo aparece con JavaScript', async () => {
     const conJs = await abrir();
     assert.equal(await conJs.pagina.getByRole('button', { name: 'Imprimir / Guardar como PDF' }).isVisible(), true);
